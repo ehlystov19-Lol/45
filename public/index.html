@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdoms 80x80 - 4 Player Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Game Canvas 80x80 -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Login Modal Overlay -->
+  <div id="loginOverlay" class="overlay">
+    <div class="glass-card">
+      <div class="logo">
+        <span class="neon-text-cyan">KINGDOMS</span> <span class="neon-text-pink">80x80</span>
+      </div>
+      <p class="subtitle">Стратегия на 4 игрока в реальном времени</p>
+
+      <div class="input-group">
+        <label for="playerName">Твое имя лорда:</label>
+        <input type="text" id="playerName" placeholder="Имя лорда..." maxlength="15" value="Король 1">
+      </div>
+
+      <div id="slotStatus" class="slot-status-box">
+        Поиск свободного королевства (Макс. 4 игрока)...
+      </div>
+
+      <button id="joinBtn" class="btn-primary">ВОЙТИ В СРАЖЕНИЕ</button>
+    </div>
+  </div>
+
+  <!-- HUD Overlay -->
+  <div id="hud" class="hud-container hidden">
+    <!-- Top Bar -->
+    <div class="hud-topbar">
+      <!-- Gold Resource Counter & Mine Button -->
+      <div class="resource-card">
+        <span class="res-icon">💰</span>
+        <span class="res-label">Золото:</span>
+        <strong id="goldCount">200</strong>
+        <button id="mineGoldBtn" class="btn-mine-gold">⛏️ ДОБЫТЬ (+3 💰)</button>
+      </div>
+
+      <!-- Camera Nav Button -->
+      <div class="cam-nav-group">
+        <button id="navBaseBtn" class="btn-nav">🏰 К ЗАМКУ</button>
+      </div>
+
+      <!-- Player Slots Status -->
+      <div class="slots-bar" id="slotsBar">
+        <!-- Dynamic slot badges 1..4 -->
+      </div>
+
+      <!-- Ready to Fight Button -->
+      <button id="readyBtn" class="btn-ready">
+        ГОТОВ К БОЮ <span id="readyCount">(0/4)</span>
+      </button>
+    </div>
+
+    <!-- Center Phase Banner -->
+    <div id="phaseBanner" class="phase-banner build-phase">
+      <span id="phaseText">ФАЗА СТРОИТЕЛЬСТВА: Стройте базы и прокачивайте здания до 5 ур.!</span>
+    </div>
+
+    <!-- Bottom Build & Upgrade Menu -->
+    <div class="hud-bottombar">
+      <!-- Buildings Menu -->
+      <div class="build-section">
+        <div class="build-title">ПОСТРОЙКИ:</div>
+        <div class="build-options">
+          <button class="build-btn active" data-type="wall">
+            <span class="b-name">🧱 Стена</span>
+            <span class="b-cost">20 💰</span>
+          </button>
+          <button class="build-btn" data-type="miner">
+            <span class="b-name">⛏️ Добытчик</span>
+            <span class="b-cost">50 💰</span>
+          </button>
+          <button class="build-btn" data-type="barracks">
+            <span class="b-name">⚔️ Казарма</span>
+            <span class="b-cost">100 💰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <!-- Upgrades Menu (5 Levels) -->
+      <div class="build-section">
+        <div class="build-title">⭐ ПРОКАЧКА (Цвет меняется):</div>
+        <div class="build-options">
+          <button id="upgWallBtn" class="upg-btn" data-type="wall">
+            <span class="b-name">⬆️ Стена (Ур. <span id="lvlWall">1</span>/5)</span>
+            <span class="b-cost" id="costWall">50 💰</span>
+          </button>
+          <button id="upgMinerBtn" class="upg-btn" data-type="miner">
+            <span class="b-name">⬆️ Добытчик (Ур. <span id="lvlMiner">1</span>/5)</span>
+            <span class="b-cost" id="costMiner">80 💰</span>
+          </button>
+          <button id="upgBarracksBtn" class="upg-btn" data-type="barracks">
+            <span class="b-name">⬆️ Казарма (Ур. <span id="lvlBarracks">1</span>/5)</span>
+            <span class="b-cost" id="costBarracks">150 💰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

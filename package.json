@@ -1,0 +1,14 @@
+{
+  "name": "simple-multiplayer-game",
+  "version": "1.0.0",
+  "description": "Simple real-time neon tag & energy collection multiplayer game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}
